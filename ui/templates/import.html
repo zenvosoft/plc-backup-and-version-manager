@@ -1,0 +1,5 @@
+{{define "content"}}
+<h1>Load a device list</h1>
+<section class="card"><form method="post" action="/devices/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}{{input .D.F "file" "CSV file" "file" "accept=.csv,.txt"}}{{textarea .D.F "text" "Or paste the table"}}<div class="actions"><button type="submit">Load</button><a class="button ghost" href="/devices">Cancel</a></div></form></section>
+<section class="card"><h2>Format</h2><p>A table with comma, semicolon or tab and column names in the first line. Only <code>code</code> is needed. Known columns: {{join .D.Columns ", "}}.</p><p class="hint"><code>critical</code> is 1 if the plant stops, 2 if a line stops and 3 if it is minor. The export of the device list has the same columns. Codes that exist already are left as they are. If one line is wrong, nothing is loaded. A plain list of codes, one per line and without column names, works, too.</p></section>
+{{end}}

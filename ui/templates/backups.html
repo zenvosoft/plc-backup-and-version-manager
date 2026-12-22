@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Backups</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/backups">{{choose .D.F "result" "Result" .D.Results}}{{if .D.F.Get "device"}}<input type="hidden" name="device" value="{{.D.F.Get "device"}}">{{end}}<button type="submit">Show</button>{{if .D.F.Get "device"}}<a class="button ghost" href="/backups">All devices</a>{{end}}</form>
+<div class="table-wrap"><table><thead><tr><th>Read</th><th>Device</th><th>Result</th><th>State</th><th>Different parts</th><th>Source</th><th>By</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/backups/{{.ID}}">{{datetime .At}}</a></td><td><a href="/devices/{{.Device.ID}}">{{.Device.Code}}</a></td><td>{{badge .Kind .ResultText}}</td><td>{{.StateText}}</td><td>{{if .Parts}}{{index .Parts 0}}{{if gt (len .Parts) 1}} and more{{end}}{{end}}</td><td>{{.Source}}</td><td>{{.By}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No backups found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

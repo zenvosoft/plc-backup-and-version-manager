@@ -1,0 +1,8 @@
+{{define "content"}}{{$d := .D.Device}}
+<h1>Check in {{$d.Label}}</h1>
+<section class="card"><form method="post" action="/devices/{{$d.ID}}/checkin" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "file" "Files" "file" "multiple"}}{{input .D.F "change" "Change request or order" "text" "maxlength=60"}}{{input .D.F "firmware" "Firmware, if it changed" "text" "maxlength=40"}}{{input .D.F "signature" "Checksum or safety signature shown by the software" "text" "maxlength=100"}}</div>{{textarea .D.F "note" "What changed and why" "required" "maxlength=1000"}}
+<details><summary>Paste a source text</summary>{{input .D.F "text_name" "File name" "text" "maxlength=100" "placeholder=main.scl"}}{{textarea .D.F "text" "Source" "spellcheck=false"}}</details>
+<div class="actions"><button type="submit">Check in</button><a class="button ghost" href="/devices/{{$d.ID}}">Cancel</a></div></form></section>
+<p class="hint">Use the same file names as before. They connect the parts of the old and the new version. {{if $d.TwoPerson}}Somebody else has to release the version.{{end}}</p>
+{{template "formats"}}
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1><a href="/devices/{{.D.Device.ID}}">{{.D.Device.Code}}</a> version {{.D.From.No}} to {{.D.To.No}}</h1>
+<form class="filters" method="get" action="/compare">{{choose .D.F "from" "Old version" .D.Versions "required"}}{{choose .D.F "to" "New version" .D.Versions "required"}}<button type="submit">Compare</button></form>
+<p class="hint">{{.D.From.By}}, {{date .D.From.CreatedAt}}: {{.D.From.Note}}<br>{{.D.To.By}}, {{date .D.To.CreatedAt}}: {{.D.To.Note}}</p>
+{{template "changes" .D.Cmp}}
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Backup folder</h1><form method="post" action="/folder">{{csrf $}}<button type="submit">Look now</button></form></div>
+<section class="card"><p>Backup software, scripts and people can put files here. Each device has a folder with its code:</p><p><code class="sha">{{.D.Dir}}</code></p>
+<ul><li>One file is one backup. Put several files of a program into a ZIP archive.</li><li>A file is taken over when it has not changed for 20 seconds. Its time of change counts as the time of the backup.</li><li>After it is stored and compared, it is deleted from the folder.</li><li>Files that end with <code>.tmp</code> or start with a dot are left alone. Files up to {{.D.Settings.MaxFileMB}} MB are taken.</li></ul></section>
+<h2>Files that could not be taken over</h2><div class="table-wrap"><table><thead><tr><th>File</th><th>Why</th></tr></thead><tbody>{{range .D.Problems}}<tr><td>{{.Path}}</td><td>{{.Why}}</td></tr>{{else}}<tr><td colspan="2" class="empty">None.</td></tr>{{end}}</tbody></table></div>
+{{end}}

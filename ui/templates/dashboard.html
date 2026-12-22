@@ -1,0 +1,23 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if not .D.Active}}<section class="card"><h2>Start here</h2><ol><li>{{if can $ "supervisor"}}<a href="/devices/new">Add a device</a> or <a href="/devices/import">load a list</a>.{{else}}A controls engineer adds the devices.{{end}}</li><li>Store a first backup of each device.</li><li>Take the backup over as version 1 and release it. From then on, each backup is compared with it.</li></ol></section>{{end}}
+<div class="stats">
+<div class="stat"><strong>{{.D.Confirmed}} of {{.D.Active}}</strong><span>devices confirmed, {{pct .D.Share}}</span></div>
+<div class="stat{{if .D.Critical}} bad{{end}}"><strong>{{.D.Critical}}</strong><span>open devices that stop the plant</span></div>
+<div class="stat"><strong>{{len .D.Out}}</strong><span>programs checked out</span></div>
+<div class="stat{{if .D.Waiting}} warn{{end}}"><strong>{{len .D.Waiting}}</strong><span>versions wait for a release</span></div>
+<div class="stat{{if .D.Settings.Bad}} bad{{end}}"><strong>{{if .D.Settings.CheckedAt.IsZero}}–{{else}}{{len .D.Settings.Bad}}{{end}}</strong><span>{{if .D.Settings.CheckedAt.IsZero}}stored files not checked yet{{else}}damaged files, checked {{ago .D.Settings.CheckedAt}}{{end}}</span></div>
+</div>
+{{if .D.Active}}<div class="share" role="img" aria-label="Devices by state">{{range .D.States}}<a class="{{.Kind}}" style="flex-grow:{{.Count}}" href="/devices?state={{.State}}" title="{{.Text}}: {{.Count}}">{{.Count}}</a>{{end}}</div>
+<p class="legend">{{range .D.States}}<a href="/devices?state={{.State}}">{{badge .Kind .Text}} {{.Count}}</a> {{end}}</p>{{end}}
+{{if .D.Problems}}<p class="notice warn">{{len .D.Problems}} files in the backup folder could not be taken over. {{if can $ "operator"}}<a href="/folder">Show them</a>{{end}}</p>{{end}}
+{{if .D.Attention}}<h2>Needs attention</h2>
+<div class="table-wrap"><table><thead><tr><th>Device</th><th>If it stops</th><th>State</th><th>What to do</th><th>Last backup</th></tr></thead><tbody>{{range .D.Attention}}<tr><td><a href="/devices/{{.ID}}">{{.Code}}</a> {{.Name}}</td><td>{{.CriticalText}}</td><td>{{badge .StateKind .StateText}}</td><td class="wide">{{.Hint}}</td><td>{{if .Last.ID}}<a href="/backups/{{.Last.ID}}">{{ago .Last.At}}</a>{{else}}never{{end}}</td></tr>{{end}}</tbody></table></div>{{else if .D.Active}}<p class="notice good">Every device runs its reference, and every backup is up to date.</p>{{end}}
+<div class="grid two">
+<section class="card"><h2>Checked out</h2>{{range .D.Out}}<p><a href="/devices/{{.ID}}">{{.Code}}</a> {{.Out.By}}, {{ago .Out.CreatedAt}}: {{.Out.Why}} {{if .Out.Late}}{{badge "bad" "longer than planned"}}{{end}}</p>{{else}}<p class="empty">Nobody works on a program.</p>{{end}}</section>
+<section class="card"><h2>Waiting for a release</h2>{{range .D.Waiting}}<p><a href="/versions/{{.Candidate.ID}}">{{.Code}} version {{.Candidate.No}}</a> {{.Candidate.By}}: {{.Candidate.Note}}</p>{{else}}<p class="empty">No versions are waiting.</p>{{end}}</section>
+<section class="card"><h2>Batteries and restore tests</h2>{{range .D.Dates}}{{if .BatterySoon}}<p><a href="/devices/{{.ID}}">{{.Code}}</a> memory battery, due {{date .Battery}}</p>{{end}}{{if .TestSoon}}<p><a href="/devices/{{.ID}}/restore">{{.Code}}</a> restore test, due {{date .TestDue}}</p>{{end}}{{else}}<p class="empty">Nothing is due in the next {{.D.Settings.SoonDays}} days.</p>{{end}}</section>
+<section class="card"><h2>Latest events</h2>{{if .D.Events}}<ul class="history">{{range .D.Events}}<li><span class="hint">{{datetime .CreatedAt}}</span> <a href="/devices/{{.EntityID}}">{{.Code}}</a> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing yet.</p>{{end}}</section>
+</div>
+<p class="hint">Confirmed = the last backup is the same as the reference and not older than the interval of the device.</p>
+{{end}}

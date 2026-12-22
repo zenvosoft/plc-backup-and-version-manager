@@ -1,0 +1,39 @@
+.filters .field{margin:0}
+.history{margin:0;padding-left:1.1rem}
+.notice{padding:.7rem 1rem;border-radius:8px;margin:0 0 1rem;background:#eef1f4}
+.notice a{color:inherit}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice.warn{background:var(--warn-bg);color:var(--warn)}
+.notice.good{background:var(--good-bg);color:var(--good)}
+.share{display:flex;gap:2px;height:2.2rem;border-radius:8px;overflow:hidden;margin:1rem 0 .5rem}
+.share a{flex-basis:1.8rem;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-decoration:none;background:#64748b}
+.share .good{background:#15803d}
+.share .warn{background:#b45309}
+.share .bad{background:#b91c1c}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.legend a{color:inherit;text-decoration:none}
+.big{font-size:1.4rem;font-weight:700;margin:.2rem 0}
+.files{padding-left:1.1rem;overflow-wrap:anywhere}
+.sha{overflow-wrap:anywhere}
+.lines{white-space:pre-line}
+.names{overflow-wrap:anywhere;color:var(--muted)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:1rem}
+legend,summary{font-weight:600}
+summary{cursor:pointer;margin-bottom:.5rem}
+h3{font-size:1rem;margin:1rem 0 .4rem}
+form.inline{margin-top:1rem}
+.change{border-left:6px solid #d97706}
+.change.added{border-left-color:#15803d}
+.change.removed{border-left-color:#b91c1c}
+.diff pre,.source{margin:0;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre}
+.source{overflow:auto;background:#eef1f4;padding:1rem;border-radius:8px;max-height:26rem}
+.wide{min-width:15rem}
+.diff td{padding:.05rem .6rem;border:0;vertical-align:middle;line-height:1.3}
+.diff .no{width:1%;text-align:right;color:var(--muted);font:13px/1.45 ui-monospace,Consolas,monospace;user-select:none}
+.diff .sign{width:1%;font-weight:700}
+.diff .del td{background:var(--bad-bg)}
+.diff .add td{background:var(--good-bg)}
+.diff .skip td{background:#eef1f4;color:var(--muted);text-align:center;padding:.25rem}
+textarea[name=text],textarea[name=ignore]{font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}
+textarea[name=text]{min-height:12rem}
+@media print{.no-print{display:none}}

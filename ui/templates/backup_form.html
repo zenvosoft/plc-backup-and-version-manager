@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D.Device}}
+<h1>Store a backup of {{$d.Label}}</h1>
+<section class="card"><form method="post" action="/devices/{{$d.ID}}/backup" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}<p>Read the program out of the controller first. A copy of your project folder does not show what the machine runs.</p><div class="form-grid">{{input .D.F "file" "Files" "file" "multiple"}}{{input .D.F "at" "Read from the machine at" "datetime-local"}}</div>
+<details><summary>Paste a source text</summary>{{input .D.F "text_name" "File name" "text" "maxlength=100" "placeholder=main.scl"}}{{textarea .D.F "text" "Source" "spellcheck=false"}}</details>
+<div class="actions"><button type="submit">Store and compare</button><a class="button ghost" href="/devices/{{$d.ID}}">Cancel</a></div></form></section>
+{{template "formats"}}
+{{end}}
